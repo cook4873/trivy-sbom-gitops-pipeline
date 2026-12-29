@@ -1,0 +1,45 @@
+name: SBOM & Security Pipeline
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  sbom-and-triage:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Run triage unit tests
+        run: python3 -m unittest discover -s tests -v
+
+      - name: Generate CycloneDX SBOM via Trivy
+        uses: aquasecurity/trivy-action@0.28.0
+        with:
+          scan-type: "fs"
+          scan-ref: "."
+          format: "cyclonedx"
+          output: "sbom.cdx.json"
+
+      - name: Scan CycloneDX SBOM for Critical/High CVEs
+        uses: aquasecurity/trivy-action@0.28.0
+        with:
+          scan-type: "sbom"
+          scan-ref: "sbom.cdx.json"
+          format: "json"
+          output: "trivy-sbom-scan.json"
+          severity: "CRITICAL,HIGH"
+
+      - name: Run deterministic triage filter on sample report
+        run: python3 scripts/triage_cves.py examples/sample-trivy-report.json output/remediation-plan.json

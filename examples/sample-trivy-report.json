@@ -1,0 +1,35 @@
+{
+  "SchemaVersion": 2,
+  "ArtifactName": "alpine:3.19",
+  "Results": [
+    {
+      "Target": "alpine:3.19 (alpine 3.19.1)",
+      "Vulnerabilities": [
+        {
+          "VulnerabilityID": "CVE-2024-5535",
+          "PkgName": "libssl3",
+          "InstalledVersion": "3.1.4-r5",
+          "FixedVersion": "3.1.4-r6",
+          "Severity": "CRITICAL",
+          "Title": "openssl: SSL_select_next_proto buffer overread"
+        },
+        {
+          "VulnerabilityID": "CVE-2024-9999",
+          "PkgName": "busybox",
+          "InstalledVersion": "1.36.1-r15",
+          "FixedVersion": "",
+          "Severity": "HIGH",
+          "Title": "Unfixed upstream issue — should be filtered out"
+        },
+        {
+          "VulnerabilityID": "CVE-2024-2511",
+          "PkgName": "libcrypto3",
+          "InstalledVersion": "3.1.4-r5",
+          "FixedVersion": "3.1.4-r6",
+          "Severity": "HIGH",
+          "Title": "openssl: Unbounded session cache growth"
+        }
+      ]
+    }
+  ]
+}
