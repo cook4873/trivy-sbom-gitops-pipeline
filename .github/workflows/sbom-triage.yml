@@ -25,7 +25,7 @@ jobs:
         run: python3 -m unittest discover -s tests -v
 
       - name: Generate CycloneDX SBOM via Trivy
-        uses: aquasecurity/trivy-action@0.28.0
+        uses: aquasecurity/trivy-action@master
         with:
           scan-type: "fs"
           scan-ref: "."
@@ -33,7 +33,7 @@ jobs:
           output: "sbom.cdx.json"
 
       - name: Scan CycloneDX SBOM for Critical/High CVEs
-        uses: aquasecurity/trivy-action@0.28.0
+        uses: aquasecurity/trivy-action@master
         with:
           scan-type: "sbom"
           scan-ref: "sbom.cdx.json"
